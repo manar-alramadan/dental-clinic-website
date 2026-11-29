@@ -443,15 +443,8 @@ class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"  
 </div>
 
 
-<script>
 
-    /*
-    |--------------------------------------------------------------------------
-    | Gallery Images From Database
-    |--------------------------------------------------------------------------
-    */
-
-
+{{-- Gallery Images From Database --}}
 
 @php
     $galleryImages = $images->map(function ($image) {
@@ -477,9 +470,6 @@ class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"  
 
 <script>
     const galleryImages = {{ Illuminate\Support\Js::from($galleryImages) }};
-</script>
-
-
 
     /*
     |--------------------------------------------------------------------------
@@ -489,7 +479,6 @@ class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"  
 
     let currentImageIndex = 0;
 
-
     /*
     |--------------------------------------------------------------------------
     | Open Gallery
@@ -497,7 +486,6 @@ class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"  
     */
 
     function openGallery(index) {
-
         const lightbox = document.getElementById('gallery-lightbox');
 
         if (!galleryImages.length) {
@@ -505,7 +493,6 @@ class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"  
         }
 
         currentImageIndex = index;
-
         updateGalleryImage();
 
         lightbox.classList.remove('hidden');
@@ -514,7 +501,6 @@ class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"  
         document.body.classList.add('overflow-hidden');
     }
 
-
     /*
     |--------------------------------------------------------------------------
     | Update Current Image
@@ -522,9 +508,7 @@ class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"  
     */
 
     function updateGalleryImage() {
-
         const preview = document.getElementById('gallery-preview');
-
         const currentImage = galleryImages[currentImageIndex];
 
         if (!currentImage) {
@@ -532,12 +516,8 @@ class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"  
         }
 
         preview.src = currentImage.src;
-
-        preview.alt =
-            currentImage.title ||
-            'صورة من نتائج المرضى';
+        preview.alt = currentImage.title || 'صورة من نتائج المرضى';
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -546,7 +526,6 @@ class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"  
     */
 
     function nextImage(event) {
-
         if (event) {
             event.stopPropagation();
         }
@@ -564,7 +543,6 @@ class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"  
         updateGalleryImage();
     }
 
-
     /*
     |--------------------------------------------------------------------------
     | Previous Image
@@ -572,7 +550,6 @@ class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"  
     */
 
     function previousImage(event) {
-
         if (event) {
             event.stopPropagation();
         }
@@ -590,7 +567,6 @@ class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"  
         updateGalleryImage();
     }
 
-
     /*
     |--------------------------------------------------------------------------
     | Close Gallery
@@ -598,7 +574,6 @@ class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"  
     */
 
     function closeGallery(event) {
-
         if (event) {
             event.stopPropagation();
         }
@@ -611,7 +586,6 @@ class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"  
         document.body.classList.remove('overflow-hidden');
     }
 
-
     /*
     |--------------------------------------------------------------------------
     | Keyboard Navigation
@@ -619,41 +593,23 @@ class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"  
     */
 
     document.addEventListener('keydown', function(event) {
-
-        const lightbox =
-            document.getElementById('gallery-lightbox');
+        const lightbox = document.getElementById('gallery-lightbox');
 
         if (lightbox.classList.contains('hidden')) {
             return;
         }
 
-
-        // Escape
         if (event.key === 'Escape') {
-
             closeGallery();
-
-        }
-
-
-        // Right Arrow
-        else if (event.key === 'ArrowRight') {
-
+        } else if (event.key === 'ArrowRight') {
             nextImage(event);
-
-        }
-
-
-        // Left Arrow
-        else if (event.key === 'ArrowLeft') {
-
+        } else if (event.key === 'ArrowLeft') {
             previousImage(event);
-
         }
-
     });
-
 </script>
+
+
 
 
 {{-- ================= CTA ================= --}}
