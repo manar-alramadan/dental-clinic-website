@@ -452,21 +452,19 @@ class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"  
     */
 
 
-const galleryImages = @json(
-    $images->map(function ($image) {
+
+@php
+    $galleryImages = $images->map(function ($image) {
         $imageUrl = $image->image;
 
         if (
             str_starts_with($imageUrl, 'http://') ||
             str_starts_with($imageUrl, 'https://')
         ) {
-            // Cloudinary URL
             $imageUrl = $image->image;
         } elseif (str_starts_with($imageUrl, 'images/')) {
-            // Images stored in public/images
             $imageUrl = asset($image->image);
         } else {
-            // Legacy images stored in storage/app/public
             $imageUrl = asset('storage/' . ltrim($image->image, '/'));
         }
 
@@ -474,8 +472,12 @@ const galleryImages = @json(
             'src' => $imageUrl,
             'title' => $image->title,
         ];
-    })->values()
-);
+    })->values();
+@endphp
+
+<script>
+    const galleryImages = {{ Illuminate\Support\Js::from($galleryImages) }};
+</script>
 
 
 
